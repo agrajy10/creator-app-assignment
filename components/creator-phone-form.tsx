@@ -4,9 +4,19 @@ import { FieldLabel } from "@/components/ui/field-label"
 import { InputField } from "@/components/ui/input-field"
 import { useCreatorPhoneForm } from "@/hooks/use-creator-phone-form"
 
-export function CreatorPhoneForm({ onUseEmail }: { onUseEmail: () => void }) {
+type CreatorPhoneFormProps = {
+  initialPhone: string
+  onContinue: (phone: string) => void
+  onUseEmail: () => void
+}
+
+export function CreatorPhoneForm({
+  initialPhone,
+  onContinue,
+  onUseEmail,
+}: CreatorPhoneFormProps) {
   const { phoneId, phoneField, phoneError, isSendDisabled, handleSubmit } =
-    useCreatorPhoneForm()
+    useCreatorPhoneForm(initialPhone, onContinue)
   const countryCodeId = `${phoneId}-country-code`
 
   return (

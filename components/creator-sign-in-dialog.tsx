@@ -5,6 +5,7 @@ import Image from "next/image"
 
 import { CreatorCheckInbox } from "@/components/creator-check-inbox"
 import { CreatorEmailForm } from "@/components/creator-email-form"
+import { CreatorOtpForm } from "@/components/creator-otp-form"
 import { CreatorPasswordForm } from "@/components/creator-password-form"
 import { CreatorPhoneForm } from "@/components/creator-phone-form"
 import { CreatorResetPasswordRequest } from "@/components/creator-reset-password-request"
@@ -19,6 +20,8 @@ export function CreatorSignInDialog() {
     continueWithEmail,
     editEmail,
     openPhoneSignIn,
+    continueWithPhone,
+    backToPhone,
     requestPasswordReset,
     openResetRequest,
     editResetEmail,
@@ -80,7 +83,11 @@ export function CreatorSignInDialog() {
                 </Dialog.Description>
 
                 {isPhoneScreen && (
-                  <CreatorPhoneForm onUseEmail={editEmail} />
+                  <CreatorPhoneForm
+                    initialPhone={screen.phone}
+                    onContinue={continueWithPhone}
+                    onUseEmail={editEmail}
+                  />
                 )}
 
                 {screen.step === "email" && (
@@ -109,6 +116,10 @@ export function CreatorSignInDialog() {
                   </>
                 )}
               </>
+            )}
+
+            {screen.step === "otp" && (
+              <CreatorOtpForm phone={screen.phone} onBack={backToPhone} />
             )}
 
             {screen.step === "password" && (

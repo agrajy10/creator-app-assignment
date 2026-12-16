@@ -4,25 +4,34 @@ type SignInScreen = {
   step:
     | "email"
     | "phone"
+    | "otp"
     | "password"
     | "recovery"
     | "reset-request"
     | "reset-email"
   email: string
+  phone: string
   resetEmail: string
 }
 
-const initialScreen: SignInScreen = { step: "email", email: "", resetEmail: "" }
+const initialScreen: SignInScreen = {
+  step: "email",
+  email: "",
+  phone: "",
+  resetEmail: "",
+}
 
 export function useCreatorSignInDialog() {
   const [screen, setScreen] = useState(initialScreen)
 
   function continueWithEmail(email: string) {
-    setScreen((current) =>
-      current.step === "reset-email"
-        ? { ...current, step: "reset-request", resetEmail: email }
-        : { ...initialScreen, step: "password", email }
-    )
+    setScreen((current) => {
+      if (current.step === "reset-email") {
+        return { ...current, step: "reset-request", resetEmail: email }
+      }
+
+      return { ...initialScreen, step: "password", email }
+    })
   }
 
   function editEmail() {
@@ -31,6 +40,15 @@ export function useCreatorSignInDialog() {
 
   function openPhoneSignIn(email: string) {
     setScreen((current) => ({ ...current, step: "phone", email }))
+  }
+
+  function continueWithPhone(phone: string) {
+    console.info("Creator sign-in code requested", { phone: `+91${phone}` })
+    setScreen((current) => ({ ...current, step: "otp", phone }))
+  }
+
+  function backToPhone() {
+    setScreen((current) => ({ ...current, step: "phone" }))
   }
 
   function requestPasswordReset() {
@@ -80,6 +98,8 @@ export function useCreatorSignInDialog() {
     continueWithEmail,
     editEmail,
     openPhoneSignIn,
+    continueWithPhone,
+    backToPhone,
     requestPasswordReset,
     openResetRequest,
     editResetEmail,
