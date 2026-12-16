@@ -1,6 +1,8 @@
 import { useFormik } from "formik"
-import { useId } from "react"
+import { useId, useRef, useState } from "react"
 import { object, string } from "yup"
+
+import { useProfilePhotoUpload } from "@/hooks/use-profile-photo-upload"
 
 const profileSchema = object({
   firstName: string().trim().required("Enter your first name."),
@@ -10,6 +12,9 @@ const profileSchema = object({
 
 export function useCreatorProfileForm() {
   const formId = useId()
+  const [isProfileOpen, setProfileOpen] = useState(true)
+  const firstNameRef = useRef<HTMLInputElement>(null)
+  const photoUpload = useProfilePhotoUpload()
   const form = useFormik({
     initialValues: { firstName: "", lastName: "", username: "" },
     validationSchema: profileSchema,
@@ -18,13 +23,27 @@ export function useCreatorProfileForm() {
     onSubmit: () => Promise.resolve(),
   })
 
+  function handleDialogOpenChange(open: boolean) {
+    setProfileOpen(open)
+    if (!open) {
+      photoUpload.clearPhoto()
+    }
+  }
+
   return {
+    isProfileOpen: isProfileOpen && !photoUpload.draft,
     formId,
+    firstNameRef,
+    photoUpload,
+    handleDialogOpenChange,
     getFieldProps: form.getFieldProps,
     errors: form.errors,
     handleSubmit: form.handleSubmit,
     isContinueDisabled:
-      form.isSubmitting || !profileSchema.isValidSync(form.values),
+      form.isSubmitting ||
+      photoUpload.isProcessing ||
+      Boolean(photoUpload.error) ||
+      !profileSchema.isValidSync(form.values),
     usernamePreview: form.values.username.trim() || "username",
   }
 }
