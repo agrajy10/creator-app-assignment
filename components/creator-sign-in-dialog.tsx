@@ -6,6 +6,7 @@ import Image from "next/image"
 import { CreatorCheckInbox } from "@/components/creator-check-inbox"
 import { CreatorEmailForm } from "@/components/creator-email-form"
 import { CreatorPasswordForm } from "@/components/creator-password-form"
+import { CreatorPhoneForm } from "@/components/creator-phone-form"
 import { CreatorResetPasswordRequest } from "@/components/creator-reset-password-request"
 import { ModalContainer } from "@/components/ui/modal-container"
 import { SocialSignInButton } from "@/components/ui/social-sign-in-button"
@@ -17,6 +18,7 @@ export function CreatorSignInDialog() {
     screen,
     continueWithEmail,
     editEmail,
+    openPhoneSignIn,
     requestPasswordReset,
     openResetRequest,
     editResetEmail,
@@ -26,7 +28,9 @@ export function CreatorSignInDialog() {
     handleOpenChange,
   } = useCreatorSignInDialog()
   const isEditingResetEmail = screen.step === "reset-email"
+  const isPhoneScreen = screen.step === "phone"
   const isEmailScreen = screen.step === "email" || isEditingResetEmail
+  const isEntryScreen = isEmailScreen || isPhoneScreen
 
   return (
     <Dialog.Root onOpenChange={handleOpenChange}>
@@ -39,11 +43,11 @@ export function CreatorSignInDialog() {
 
       <Dialog.Portal>
         <Dialog.Backdrop
-          className={
-            isEmailScreen
-              ? "fixed inset-0 z-50 bg-white/80 backdrop-blur-[2px]"
-              : "fixed inset-0 z-50 bg-white/50 backdrop-blur-[8px]"
-          }
+          className={cn(
+            "fixed inset-0 z-50",
+            isEntryScreen && "bg-white/80 backdrop-blur-[2px]",
+            !isEntryScreen && "bg-white/50 backdrop-blur-[8px]"
+          )}
         />
         <Dialog.Viewport
           className={cn(
@@ -54,9 +58,12 @@ export function CreatorSignInDialog() {
         >
           <Dialog.Popup
             render={<ModalContainer />}
-            className="relative w-full max-w-[560px] text-center outline-none"
+            className={cn(
+              "relative w-full max-w-[560px] text-center outline-none",
+              isPhoneScreen && "pb-8"
+            )}
           >
-            {isEmailScreen && (
+            {isEntryScreen && (
               <>
                 <Image
                   src="/brand-mark.png"
@@ -72,19 +79,35 @@ export function CreatorSignInDialog() {
                   Please sign in or sign up below.
                 </Dialog.Description>
 
-                <CreatorEmailForm
-                  initialEmail={
-                    isEditingResetEmail ? screen.resetEmail : screen.email
-                  }
-                  onContinue={continueWithEmail}
-                />
+                {isPhoneScreen && (
+                  <CreatorPhoneForm onUseEmail={editEmail} />
+                )}
 
-                <hr className="-mx-12 my-8 border-[#eae9e7]" />
+                {screen.step === "email" && (
+                  <CreatorEmailForm
+                    initialEmail={screen.email}
+                    onContinue={continueWithEmail}
+                    onUseMobileNumber={openPhoneSignIn}
+                  />
+                )}
 
-                <div className="mx-auto grid max-w-[462px] gap-3">
-                  <SocialSignInButton provider="google" />
-                  <SocialSignInButton provider="apple" />
-                </div>
+                {isEditingResetEmail && (
+                  <CreatorEmailForm
+                    initialEmail={screen.resetEmail}
+                    onContinue={continueWithEmail}
+                  />
+                )}
+
+                {isEmailScreen && (
+                  <>
+                    <hr className="-mx-12 my-8 border-[#eae9e7]" />
+
+                    <div className="mx-auto grid max-w-[462px] gap-3">
+                      <SocialSignInButton provider="google" />
+                      <SocialSignInButton provider="apple" />
+                    </div>
+                  </>
+                )}
               </>
             )}
 

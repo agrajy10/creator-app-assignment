@@ -1,3 +1,4 @@
+import { CreatorSignInMethodSwitch } from "@/components/creator-sign-in-method-switch"
 import { ActionButton } from "@/components/ui/action-button"
 import { FieldLabel } from "@/components/ui/field-label"
 import { InputField } from "@/components/ui/input-field"
@@ -6,11 +7,13 @@ import { useCreatorEmailForm } from "@/hooks/use-creator-email-form"
 type CreatorEmailFormProps = {
   initialEmail: string
   onContinue: (email: string) => void
+  onUseMobileNumber?: (email: string) => void
 }
 
 export function CreatorEmailForm({
   initialEmail,
   onContinue,
+  onUseMobileNumber,
 }: CreatorEmailFormProps) {
   const {
     emailId,
@@ -27,7 +30,15 @@ export function CreatorEmailForm({
       onSubmit={(event) => event.preventDefault()}
       className="mx-auto mt-6 grid max-w-[462px] gap-6 text-left"
     >
-      <FieldLabel htmlFor={emailId}>Email</FieldLabel>
+      <div className="flex items-center justify-between gap-4">
+        <FieldLabel htmlFor={emailId}>Email</FieldLabel>
+        {onUseMobileNumber && (
+          <CreatorSignInMethodSwitch
+            method="phone"
+            onClick={() => onUseMobileNumber(emailField.value)}
+          />
+        )}
+      </div>
       <InputField
         {...emailField}
         id={emailId}

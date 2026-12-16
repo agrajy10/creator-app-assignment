@@ -13,6 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - There should be only one component per file.
 - Create custom hooks to extract logic even if its used once.
 - Keep all the components in a seperate folder
+- Don't use ternary operator at all.
 
 # Skill usage
 

@@ -1,7 +1,13 @@
 import { useState } from "react"
 
 type SignInScreen = {
-  step: "email" | "password" | "recovery" | "reset-request" | "reset-email"
+  step:
+    | "email"
+    | "phone"
+    | "password"
+    | "recovery"
+    | "reset-request"
+    | "reset-email"
   email: string
   resetEmail: string
 }
@@ -21,6 +27,10 @@ export function useCreatorSignInDialog() {
 
   function editEmail() {
     setScreen((current) => ({ ...current, step: "email" }))
+  }
+
+  function openPhoneSignIn(email: string) {
+    setScreen((current) => ({ ...current, step: "phone", email }))
   }
 
   function requestPasswordReset() {
@@ -69,6 +79,7 @@ export function useCreatorSignInDialog() {
     screen,
     continueWithEmail,
     editEmail,
+    openPhoneSignIn,
     requestPasswordReset,
     openResetRequest,
     editResetEmail,
