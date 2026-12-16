@@ -1,3 +1,4 @@
+import { CreatorProfileCompletionDialog } from "@/components/creator-profile-completion-dialog"
 import { CreatorSignInDialog } from "@/components/creator-sign-in-dialog"
 
 export default function Page() {
@@ -68,6 +69,8 @@ export default function Page() {
           Image Placeholder
         </div>
       </main>
+
+      <CreatorProfileCompletionDialog />
     </div>
   )
 }
