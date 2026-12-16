@@ -1,3 +1,5 @@
+import { CreatorSignInDialog } from "@/components/creator-sign-in-dialog"
+
 export default function Page() {
   return (
     <div className="min-h-[max(1396px,100vh)] min-w-[1440px] bg-[#fafafa] text-[#333]">
@@ -22,18 +24,7 @@ export default function Page() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-6">
-            <button type="button" disabled className="text-black">
-              Sign In
-            </button>
-            <button
-              type="button"
-              disabled
-              className="h-[33px] w-[145px] rounded bg-[#1e1e1e] text-white"
-            >
-              Join as a Creator
-            </button>
-          </div>
+          <CreatorSignInDialog />
         </div>
       </header>
 

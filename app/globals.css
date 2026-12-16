@@ -22,6 +22,7 @@
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
+    --color-input-error: #db332e;
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-accent-foreground: var(--accent-foreground);
@@ -129,4 +130,21 @@
   html {
     @apply font-sans;
     }
+}
+
+:where(
+  input:not([type]),
+  input:is(
+    [type="text"], [type="email"], [type="password"], [type="search"],
+    [type="tel"], [type="url"], [type="number"], [type="date"],
+    [type="datetime-local"], [type="month"], [type="time"], [type="week"]
+  ),
+  textarea
+):focus {
+  box-shadow: none;
+  outline: none;
+
+  &:not([aria-invalid="true"]) {
+    border-color: var(--ring);
+  }
 }
