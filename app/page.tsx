@@ -1,19 +1,82 @@
-import { Button } from "@/components/ui/button"
-
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="min-h-[max(1396px,100vh)] min-w-[1440px] bg-[#fafafa] text-[#333]">
+      <header className="bg-[#f5f5f5]">
+        <div className="mx-auto flex h-[65px] w-[1440px] items-center px-6 text-sm leading-[17px]">
+          <div aria-hidden="true" className="h-6 w-[110px] bg-[#bfbfbf]" />
+
+          <nav aria-label="Main navigation" className="ml-[283px]">
+            <ul className="flex gap-8 bg-white text-[#737373]">
+              <li>
+                <a>Nav 1</a>
+              </li>
+              <li>
+                <a>Nav 2</a>
+              </li>
+              <li>
+                <a>Nav 3</a>
+              </li>
+              <li>
+                <a>Nav 4</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="ml-auto flex items-center gap-6">
+            <button type="button" disabled className="text-black">
+              Sign In
+            </button>
+            <button
+              type="button"
+              disabled
+              className="h-[33px] w-[145px] rounded bg-[#1e1e1e] text-white"
+            >
+              Join as a Creator
+            </button>
+          </div>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+      </header>
+
+      <main className="mx-auto flex w-[1000px] flex-col items-center gap-5 pt-24 text-center">
+        <p className="text-xs leading-[15px] tracking-[0.1em] text-[#8c8c8c] uppercase">
+          Placeholder Eyebrow Text
+        </p>
+
+        <h1 className="text-[48px] leading-[58px] font-bold">
+          Lo-Fi Dummy Headline Goes
+          <br />
+          Here
+        </h1>
+
+        <p className="text-lg leading-[22px] text-[#737373]">
+          Placeholder supporting copy for the dummy landing page. This
+          <br />
+          text stands in for real messaging until content is finalized.
+        </p>
+
+        <div className="flex gap-3 text-sm leading-[17px]">
+          <div className="h-[43px] bg-white">
+            <button
+              type="button"
+              disabled
+              className="h-[41px] w-[126px] rounded bg-[#4d4d4d] text-white"
+            >
+              Get Started
+            </button>
+          </div>
+          <button
+            type="button"
+            disabled
+            className="h-[43px] w-[126px] rounded border border-[#b3b3b3] bg-white text-[#4d4d4d]"
+          >
+            Learn More
+          </button>
         </div>
-      </div>
+
+        <div className="grid h-[460px] w-full place-items-center bg-[#d9d9d9] text-sm leading-[17px] text-[#8c8c8c] uppercase">
+          Image Placeholder
+        </div>
+      </main>
     </div>
   )
 }
