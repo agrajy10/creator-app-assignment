@@ -1,5 +1,6 @@
 import { useState } from "react"
 
+import { copyWeeklyHours } from "@/lib/copy-weekly-hours"
 import {
   defaultWeeklyHours,
   type WeeklyTimeSlot,
@@ -29,5 +30,17 @@ export function useWeeklyHours() {
     cancelEdit()
   }
 
-  return { weeklyHours, editingDay, setEditingDay, cancelEdit, addSlot }
+  function copyHours(source: string, destinations: readonly string[]) {
+    setWeeklyHours((hours) => copyWeeklyHours(hours, source, destinations))
+    if (editingDay && destinations.includes(editingDay)) cancelEdit()
+  }
+
+  return {
+    weeklyHours,
+    editingDay,
+    setEditingDay,
+    cancelEdit,
+    addSlot,
+    copyHours,
+  }
 }

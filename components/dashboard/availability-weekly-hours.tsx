@@ -2,6 +2,7 @@
 
 import { Shield } from "lucide-react"
 
+import { AvailabilityCopyHoursPopover } from "@/components/dashboard/availability-copy-hours-popover"
 import { AvailabilityTimeSlotEditor } from "@/components/dashboard/availability-time-slot-editor"
 import { AvailabilityWeeklyHoursRow } from "@/components/dashboard/availability-weekly-hours-row"
 import { SettingsCard } from "@/components/ui/settings-card"
@@ -9,8 +10,14 @@ import { SettingsCardHeading } from "@/components/ui/settings-card-heading"
 import { useWeeklyHours } from "@/hooks/use-weekly-hours"
 
 export function AvailabilityWeeklyHours() {
-  const { weeklyHours, editingDay, setEditingDay, cancelEdit, addSlot } =
-    useWeeklyHours()
+  const {
+    weeklyHours,
+    editingDay,
+    setEditingDay,
+    cancelEdit,
+    addSlot,
+    copyHours,
+  } = useWeeklyHours()
 
   return (
     <SettingsCard
@@ -35,6 +42,14 @@ export function AvailabilityWeeklyHours() {
             day={day}
             slots={slots}
             onStartEdit={() => setEditingDay(day)}
+            copyControl={
+              <AvailabilityCopyHoursPopover
+                day={day}
+                slots={slots}
+                weeklyHours={weeklyHours}
+                onCopy={(destinations) => copyHours(day, destinations)}
+              />
+            }
           >
             {editingDay === day && (
               <AvailabilityTimeSlotEditor
