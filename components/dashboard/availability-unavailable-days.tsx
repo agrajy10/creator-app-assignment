@@ -1,5 +1,6 @@
 import { X } from "lucide-react"
 
+import { AvailabilityUnavailableDaysDialog } from "@/components/dashboard/availability-unavailable-days-dialog"
 import { Button } from "@/components/ui/button"
 import { SettingsCard } from "@/components/ui/settings-card"
 import { SettingsCardHeading } from "@/components/ui/settings-card-heading"
@@ -39,14 +40,7 @@ export function AvailabilityUnavailableDays() {
           <X aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
         </Button>
       </div>
-      <Button
-        type="button"
-        variant="outline"
-        size="auto"
-        className="w-full rounded-[10px] border-[#dedde4] px-2 py-2 text-[13px]/4 font-semibold text-[#18171c]"
-      >
-        Add unavailable days
-      </Button>
+      <AvailabilityUnavailableDaysDialog />
     </SettingsCard>
   )
 }
