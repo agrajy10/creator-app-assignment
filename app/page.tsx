@@ -1,5 +1,10 @@
+import { Inter } from "next/font/google"
+
 import { CreatorProfileCompletionDialog } from "@/components/creator-profile-completion-dialog"
 import { CreatorSignInDialog } from "@/components/creator-sign-in-dialog"
+import { cn } from "@/lib/utils"
+
+const inter = Inter({ subsets: ["latin"] })
 
 export default function Page() {
   return (
@@ -29,7 +34,12 @@ export default function Page() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-[1000px] flex-col items-center gap-5 pt-24 text-center">
+      <main
+        className={cn(
+          "mx-auto flex w-[1000px] flex-col items-center gap-5 pt-24 text-center",
+          inter.className
+        )}
+      >
         <p className="text-xs leading-[15px] tracking-[0.1em] text-[#8c8c8c] uppercase">
           Placeholder Eyebrow Text
         </p>
