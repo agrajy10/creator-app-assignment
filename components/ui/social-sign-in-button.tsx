@@ -2,13 +2,11 @@ import Image from "next/image"
 import type { ComponentProps } from "react"
 
 import { Button } from "@/components/ui/button"
-import appleIcon from "@/icons/apple.svg"
-import googleIcon from "@/icons/google.svg"
 import { cn } from "@/lib/utils"
 
 const providers = {
-  apple: { icon: appleIcon, label: "Apple" },
-  google: { icon: googleIcon, label: "Google" },
+  apple: { icon: "/icons/apple.svg", label: "Apple" },
+  google: { icon: "/icons/google.svg", label: "Google" },
 }
 
 type SocialSignInButtonProps = Omit<

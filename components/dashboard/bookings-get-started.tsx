@@ -2,7 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { buttonVariants } from "@/components/ui/button"
-import bookingsIcon from "@/icons/bookings.svg"
 import { cn } from "@/lib/utils"
 
 export function BookingsGetStarted() {
@@ -49,7 +48,7 @@ export function BookingsGetStarted() {
             )}
           >
             <Image
-              src={bookingsIcon}
+              src="/icons/bookings.svg"
               alt=""
               width={13}
               height={13}

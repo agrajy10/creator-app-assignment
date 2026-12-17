@@ -3,7 +3,6 @@ import Image from "next/image"
 import { useId } from "react"
 
 import type { useProfilePhotoUpload } from "@/hooks/use-profile-photo-upload"
-import avatar from "@/icons/avatar.svg"
 import { cn } from "@/lib/utils"
 
 type ProfilePhotoUploadProps = {
@@ -53,7 +52,7 @@ export function ProfilePhotoUpload({ upload }: ProfilePhotoUploadProps) {
               />
             )}
             {!previewUrl && (
-              <Image src={avatar} alt="" width={90} height={90} />
+              <Image src="/icons/avatar.svg" alt="" width={90} height={90} />
             )}
 
             {hasError && (
