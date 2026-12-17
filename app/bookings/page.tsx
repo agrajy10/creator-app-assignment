@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { BookingsGetStarted } from "@/components/dashboard/bookings-get-started"
 import { BookingsPageHero } from "@/components/dashboard/bookings-page-hero"
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function BookingsPage() {
         </p>
       </header>
       <BookingsPageHero />
+      <BookingsGetStarted />
     </div>
   )
 }
