@@ -10,14 +10,8 @@ import { SettingsCardHeading } from "@/components/ui/settings-card-heading"
 import { useWeeklyHours } from "@/hooks/use-weekly-hours"
 
 export function AvailabilityWeeklyHours() {
-  const {
-    weeklyHours,
-    editingDay,
-    setEditingDay,
-    cancelEdit,
-    addSlot,
-    copyHours,
-  } = useWeeklyHours()
+  const { weeklyHours, edit, startEdit, cancelEdit, saveSlot, copyHours } =
+    useWeeklyHours()
 
   return (
     <SettingsCard
@@ -41,7 +35,8 @@ export function AvailabilityWeeklyHours() {
             key={day}
             day={day}
             slots={slots}
-            onStartEdit={() => setEditingDay(day)}
+            onStartEdit={(slot) => startEdit(day, slot)}
+            editingSlot={(edit?.day === day && edit.slot) || undefined}
             copyControl={
               <AvailabilityCopyHoursPopover
                 day={day}
@@ -51,11 +46,13 @@ export function AvailabilityWeeklyHours() {
               />
             }
           >
-            {editingDay === day && (
+            {edit?.day === day && (
               <AvailabilityTimeSlotEditor
+                key={edit.slot?.start ?? "new"}
                 day={day}
                 slots={slots}
-                onAdd={(slot) => addSlot(day, slot)}
+                initialSlot={edit.slot}
+                onSave={saveSlot}
                 onCancel={cancelEdit}
               />
             )}

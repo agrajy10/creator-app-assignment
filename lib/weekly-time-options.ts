@@ -30,3 +30,18 @@ export function canAddWeeklyTimeSlot(
     start < end && !slots.some((slot) => start <= slot.end && end >= slot.start)
   )
 }
+
+export function saveWeeklyTimeSlot(
+  slots: readonly WeeklyTimeSlot[],
+  draft: WeeklyTimeSlot,
+  previous?: WeeklyTimeSlot
+) {
+  if (previous && !slots.includes(previous)) return slots
+
+  const otherSlots = slots.filter((slot) => slot !== previous)
+  if (!canAddWeeklyTimeSlot(draft, otherSlots)) return slots
+
+  return [...otherSlots, draft].sort((first, second) =>
+    first.start.localeCompare(second.start)
+  )
+}

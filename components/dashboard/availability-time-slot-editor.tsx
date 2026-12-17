@@ -8,12 +8,14 @@ import type { WeeklyTimeSlot } from "@/lib/weekly-hours-config"
 export function AvailabilityTimeSlotEditor({
   day,
   slots,
-  onAdd,
+  initialSlot,
+  onSave,
   onCancel,
 }: {
   day: string
   slots: readonly WeeklyTimeSlot[]
-  onAdd: (slot: WeeklyTimeSlot) => void
+  initialSlot?: WeeklyTimeSlot
+  onSave: (slot: WeeklyTimeSlot) => void
   onCancel: () => void
 }) {
   const {
@@ -25,11 +27,11 @@ export function AvailabilityTimeSlotEditor({
     changeStart,
     setEnd,
     submit,
-  } = useWeeklyTimeSlotDraft(slots, onAdd)
+  } = useWeeklyTimeSlotDraft(slots, onSave, initialSlot)
 
   return (
     <form
-      aria-label={`Add ${day} hours`}
+      aria-label={`${(initialSlot && "Edit") || "Add"} ${day} hours`}
       onSubmit={submit}
       className="flex w-fit flex-wrap items-center gap-1.5 rounded-[10px] bg-[#f1f0ee] px-1.5 py-1"
     >
@@ -63,7 +65,7 @@ export function AvailabilityTimeSlotEditor({
         type="button"
         size="auto"
         variant="outline"
-        aria-label={`Cancel adding ${day} hours`}
+        aria-label={`Cancel ${day} time slot change`}
         onClick={onCancel}
         className="size-7 rounded-lg border-[#e3e0db] bg-transparent text-[#5c5d6a]"
       >

@@ -10,12 +10,14 @@ export function AvailabilityWeeklyHoursRow({
   day,
   slots,
   onStartEdit,
+  editingSlot,
   children,
   copyControl,
 }: {
   day: string
   slots: readonly WeeklyTimeSlot[]
-  onStartEdit: () => void
+  onStartEdit: (slot?: WeeklyTimeSlot) => void
+  editingSlot?: WeeklyTimeSlot
   children?: ReactNode
   copyControl: ReactNode
 }) {
@@ -51,12 +53,17 @@ export function AvailabilityWeeklyHoursRow({
       <div className="col-span-2 col-start-1 row-start-2 flex min-w-0 flex-col gap-2 @min-[500px]:col-span-1 @min-[500px]:col-start-2 @min-[500px]:row-start-1">
         <div className="flex flex-wrap items-center gap-2">
           {slots.map((slot) => (
-            <span
+            <Button
               key={slot.start}
-              className="rounded-lg border border-[#d6d2cc] bg-white px-3 py-[7px] text-[13px]/4.5 font-medium whitespace-nowrap text-[#18171c]"
+              type="button"
+              size="auto"
+              variant="outline"
+              aria-expanded={editingSlot === slot}
+              onClick={() => onStartEdit(slot)}
+              className="rounded-lg border-[#d6d2cc] bg-white px-3 py-[7px] text-[13px]/4.5 font-medium text-[#18171c] aria-expanded:border-[#18171c]"
             >
               <AvailabilityTimeRange {...slot} />
-            </span>
+            </Button>
           ))}
           {isAvailable && !children && (
             <Button
@@ -64,7 +71,7 @@ export function AvailabilityWeeklyHoursRow({
               size="auto"
               variant="outline"
               aria-label={`Add time slot for ${day}`}
-              onClick={onStartEdit}
+              onClick={() => onStartEdit()}
               className="size-[30px] rounded-[9px] border-[#dedde4] text-[#353241]"
             >
               <Plus aria-hidden="true" className="size-3.5" />

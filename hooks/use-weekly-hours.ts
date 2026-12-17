@@ -5,42 +5,48 @@ import {
   defaultWeeklyHours,
   type WeeklyTimeSlot,
 } from "@/lib/weekly-hours-config"
-import { canAddWeeklyTimeSlot } from "@/lib/weekly-time-options"
+import { saveWeeklyTimeSlot } from "@/lib/weekly-time-options"
 
 export function useWeeklyHours() {
   const [weeklyHours, setWeeklyHours] = useState(defaultWeeklyHours)
-  const [editingDay, setEditingDay] = useState<string | null>(null)
+  const [edit, setEdit] = useState<{
+    day: string
+    slot?: WeeklyTimeSlot
+  } | null>(null)
 
-  function cancelEdit() {
-    setEditingDay(null)
+  function startEdit(day: string, slot?: WeeklyTimeSlot) {
+    setEdit({ day, slot })
   }
 
-  function addSlot(day: string, slot: WeeklyTimeSlot) {
+  function cancelEdit() {
+    setEdit(null)
+  }
+
+  function saveSlot(draft: WeeklyTimeSlot) {
+    if (!edit) return
+
+    const { day, slot } = edit
     setWeeklyHours((hours) => {
       const slots = hours[day]
-      if (!canAddWeeklyTimeSlot(slot, slots)) return hours
+      const nextSlots = saveWeeklyTimeSlot(slots, draft, slot)
+      if (nextSlots === slots) return hours
 
-      return {
-        ...hours,
-        [day]: [...slots, slot].sort((first, second) =>
-          first.start.localeCompare(second.start)
-        ),
-      }
+      return { ...hours, [day]: nextSlots }
     })
     cancelEdit()
   }
 
   function copyHours(source: string, destinations: readonly string[]) {
     setWeeklyHours((hours) => copyWeeklyHours(hours, source, destinations))
-    if (editingDay && destinations.includes(editingDay)) cancelEdit()
+    if (edit && destinations.includes(edit.day)) cancelEdit()
   }
 
   return {
     weeklyHours,
-    editingDay,
-    setEditingDay,
+    edit,
+    startEdit,
     cancelEdit,
-    addSlot,
+    saveSlot,
     copyHours,
   }
 }
