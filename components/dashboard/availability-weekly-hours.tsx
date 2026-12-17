@@ -1,13 +1,21 @@
+"use client"
+
 import { Shield } from "lucide-react"
 
+import { AvailabilityTimeSlotEditor } from "@/components/dashboard/availability-time-slot-editor"
+import { AvailabilityWeeklyHoursRow } from "@/components/dashboard/availability-weekly-hours-row"
 import { SettingsCard } from "@/components/ui/settings-card"
 import { SettingsCardHeading } from "@/components/ui/settings-card-heading"
+import { useWeeklyHours } from "@/hooks/use-weekly-hours"
 
 export function AvailabilityWeeklyHours() {
+  const { weeklyHours, editingDay, setEditingDay, cancelEdit, addSlot } =
+    useWeeklyHours()
+
   return (
     <SettingsCard
       aria-labelledby="weekly-hours-heading"
-      className="space-y-1.5 p-6 text-[13px]/[18px]"
+      className="@container space-y-1.5 p-6 text-[13px]/[18px]"
     >
       <SettingsCardHeading id="weekly-hours-heading">
         Weekly hours
@@ -17,7 +25,29 @@ export function AvailabilityWeeklyHours() {
         approve every request. Brand calls follow your AI agent’s hours while
         it’s on.
       </p>
-      <div className="mt-6 flex items-start gap-2.5 rounded-[10px] bg-[#f3f4f7] px-3.5 py-3 text-xs/4.5 text-[#353241]">
+      <ul
+        className="mt-[18px] divide-y divide-[#dedde4]"
+        aria-label="Weekly schedule"
+      >
+        {Object.entries(weeklyHours).map(([day, slots]) => (
+          <AvailabilityWeeklyHoursRow
+            key={day}
+            day={day}
+            slots={slots}
+            onStartEdit={() => setEditingDay(day)}
+          >
+            {editingDay === day && (
+              <AvailabilityTimeSlotEditor
+                day={day}
+                slots={slots}
+                onAdd={(slot) => addSlot(day, slot)}
+                onCancel={cancelEdit}
+              />
+            )}
+          </AvailabilityWeeklyHoursRow>
+        ))}
+      </ul>
+      <div className="mt-[17px] flex items-start gap-2.5 rounded-[10px] bg-[#f3f4f7] px-3.5 py-3 text-xs/4.5 text-[#353241]">
         <Shield
           aria-hidden="true"
           className="mt-0.5 size-3.5 shrink-0"
