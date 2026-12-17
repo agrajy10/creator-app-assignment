@@ -1,5 +1,3 @@
-"use client"
-
 import { Shield } from "lucide-react"
 
 import { AvailabilityCopyHoursPopover } from "@/components/dashboard/availability-copy-hours-popover"
@@ -7,12 +5,16 @@ import { AvailabilityTimeSlotEditor } from "@/components/dashboard/availability-
 import { AvailabilityWeeklyHoursRow } from "@/components/dashboard/availability-weekly-hours-row"
 import { SettingsCard } from "@/components/ui/settings-card"
 import { SettingsCardHeading } from "@/components/ui/settings-card-heading"
-import { useWeeklyHours } from "@/hooks/use-weekly-hours"
+import type { useWeeklyHours } from "@/hooks/use-weekly-hours"
 
-export function AvailabilityWeeklyHours() {
-  const { weeklyHours, edit, startEdit, cancelEdit, saveSlot, copyHours } =
-    useWeeklyHours()
-
+export function AvailabilityWeeklyHours({
+  weeklyHours,
+  edit,
+  startEdit,
+  cancelEdit,
+  saveSlot,
+  copyHours,
+}: ReturnType<typeof useWeeklyHours>) {
   return (
     <SettingsCard
       aria-labelledby="weekly-hours-heading"

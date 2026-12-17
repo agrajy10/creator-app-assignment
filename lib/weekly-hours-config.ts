@@ -3,7 +3,9 @@ export type WeeklyTimeSlot = {
   end: string
 }
 
-export const defaultWeeklyHours: Record<string, readonly WeeklyTimeSlot[]> = {
+export type WeeklyHours = Record<string, readonly WeeklyTimeSlot[]>
+
+export const defaultWeeklyHours: WeeklyHours = {
   Monday: [
     { start: "10:00", end: "13:00" },
     { start: "15:00", end: "18:00" },
