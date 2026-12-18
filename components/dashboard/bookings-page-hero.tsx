@@ -1,7 +1,9 @@
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export function BookingsPageHero() {
   return (
@@ -27,14 +29,16 @@ export function BookingsPageHero() {
             talk collabs. You set the hours and prices — and approve every
             request.
           </p>
-          <Button
-            type="button"
-            size="auto"
-            className="mt-[19px] gap-2.5 rounded-xl bg-white px-[21px] py-[13px] text-base/5 font-semibold text-[#18171c] hover:bg-[#f3f4f7]"
+          <Link
+            href="/bookings/availability"
+            className={cn(
+              buttonVariants({ size: "auto" }),
+              "mt-[19px] gap-2.5 rounded-xl bg-white px-[21px] py-[13px] text-base/5 font-semibold text-[#18171c] hover:bg-[#f3f4f7]"
+            )}
           >
             Set up bookings
             <ArrowUpRight aria-hidden="true" className="size-[15px]" />
-          </Button>
+          </Link>
           <p className="mt-[17px] text-[13px]/5 text-[#9b99a8]">
             Takes about 3 minutes. Nothing goes live until you share your link.
           </p>

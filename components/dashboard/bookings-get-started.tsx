@@ -41,7 +41,7 @@ export function BookingsGetStarted() {
             page.
           </p>
           <Link
-            href="/bookings"
+            href="/bookings/availability"
             className={cn(
               buttonVariants({ size: "auto" }),
               "mt-6 gap-2 rounded-[10px] bg-[#18171c] px-3.5 py-[7px] text-[13px]/4.5 font-semibold text-white hover:bg-[#302e36]"
