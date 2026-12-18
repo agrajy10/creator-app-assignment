@@ -14,6 +14,9 @@ export type BookingRequest = BookingCall & {
   handle: string
   bookingHistory: string
   responseHours: number
+  fanSince?: string
+  overlappingRequests?: number
+  message: string
 }
 
 export const bookingPriceFormat = new Intl.NumberFormat("en-IN", {
@@ -54,6 +57,10 @@ export const bookingsDashboard = {
       handle: "@priya.wellness",
       bookingHistory: "First-time booking",
       responseHours: 22,
+      fanSince: "2026-08-01",
+      overlappingRequests: 1,
+      message:
+        "Excited to chat about my wellness routine — first time booking! I’d love tips on building a morning habit.",
     },
     {
       id: "rohan",
@@ -67,6 +74,7 @@ export const bookingsDashboard = {
       handle: "@rohan.lifts",
       bookingHistory: "Booked 2 calls before",
       responseHours: 40,
+      message: "Quick fitness Q&A, following up on your last reel.",
     },
   ] satisfies BookingRequest[],
   upcoming: [

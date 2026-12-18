@@ -1,8 +1,9 @@
 import { format, parseISO } from "date-fns"
-import { ChevronRight, Clock, Phone, Video } from "lucide-react"
+import { Clock, Phone, Video } from "lucide-react"
 import Image from "next/image"
 
 import { AvailabilityTimeRange } from "@/components/dashboard/availability-time-range"
+import { BookingsRequestDetailsDrawer } from "@/components/dashboard/bookings-request-details-drawer"
 import { Button } from "@/components/ui/button"
 import { SettingsCard } from "@/components/ui/settings-card"
 import {
@@ -16,7 +17,7 @@ export function BookingsRequestCard({ request }: { request: BookingRequest }) {
   return (
     <SettingsCard
       aria-labelledby={`request-${request.id}`}
-      className="space-y-3.5 text-[13px]/4.5"
+      className="space-y-3.5 text-[13px]/4.5 has-[[data-popup-open]]:ring-2 has-[[data-popup-open]]:ring-[#18171c]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2">
@@ -66,19 +67,7 @@ export function BookingsRequestCard({ request }: { request: BookingRequest }) {
         </span>
       </p>
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <Button
-          type="button"
-          size="auto"
-          variant="ghost"
-          className="gap-1.5 rounded-sm text-[13px]/4.5 text-[#353241] hover:bg-transparent"
-        >
-          View details{" "}
-          <ChevronRight
-            aria-hidden="true"
-            className="size-3"
-            strokeWidth={1.5}
-          />
-        </Button>
+        <BookingsRequestDetailsDrawer request={request} />
         <div className="ml-auto flex gap-2.5">
           <Button
             type="button"
