@@ -12,11 +12,13 @@ import {
 type CreatorNewAccountFormProps = {
   email: string
   onBack: () => void
+  onSuccess: () => void
 }
 
 export function CreatorNewAccountForm({
   email,
   onBack,
+  onSuccess,
 }: CreatorNewAccountFormProps) {
   const {
     handleSubmit,
@@ -26,7 +28,7 @@ export function CreatorNewAccountForm({
     passwordField,
     passwordHintId,
     togglePasswordVisibility,
-  } = useCreatorNewAccountForm()
+  } = useCreatorNewAccountForm(onSuccess)
 
   let passwordType = "password"
   let visibilityLabel = "Show password"

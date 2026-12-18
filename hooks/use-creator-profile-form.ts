@@ -10,23 +10,39 @@ const profileSchema = object({
   username: string().trim().required("Choose a username."),
 })
 
-export function useCreatorProfileForm() {
+export function useCreatorProfileForm(
+  onComplete: () => void,
+  onDismiss: () => void
+) {
   const formId = useId()
   const [isProfileOpen, setProfileOpen] = useState(true)
   const firstNameRef = useRef<HTMLInputElement>(null)
   const photoUpload = useProfilePhotoUpload()
+  const isPhotoReady =
+    Boolean(photoUpload.previewUrl) &&
+    !photoUpload.draft &&
+    !photoUpload.isProcessing &&
+    !photoUpload.error
   const form = useFormik({
     initialValues: { firstName: "", lastName: "", username: "" },
     validationSchema: profileSchema,
     validateOnChange: false,
     validateOnBlur: false,
-    onSubmit: () => Promise.resolve(),
+    onSubmit: async () => {
+      if (!isPhotoReady) {
+        photoUpload.pickerRef.current?.focus()
+        return
+      }
+
+      onComplete()
+    },
   })
 
   function handleDialogOpenChange(open: boolean) {
     setProfileOpen(open)
     if (!open) {
       photoUpload.clearPhoto()
+      onDismiss()
     }
   }
 
@@ -41,8 +57,7 @@ export function useCreatorProfileForm() {
     handleSubmit: form.handleSubmit,
     isContinueDisabled:
       form.isSubmitting ||
-      photoUpload.isProcessing ||
-      Boolean(photoUpload.error) ||
+      !isPhotoReady ||
       !profileSchema.isValidSync(form.values),
     usernamePreview: form.values.username.trim() || "username",
   }

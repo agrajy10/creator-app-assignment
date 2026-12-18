@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 type SignInScreen = {
@@ -6,6 +7,7 @@ type SignInScreen = {
     | "phone"
     | "otp"
     | "password"
+    | "new-account"
     | "recovery"
     | "reset-request"
     | "reset-email"
@@ -22,12 +24,21 @@ const initialScreen: SignInScreen = {
 }
 
 export function useCreatorSignInDialog() {
+  const router = useRouter()
   const [screen, setScreen] = useState(initialScreen)
+  const [intent, setIntent] = useState<"login" | "signup">("login")
+  const [flow, setFlow] = useState<
+    "closed" | "auth" | "closing-auth" | "profile"
+  >("closed")
 
   function continueWithEmail(email: string) {
     setScreen((current) => {
       if (current.step === "reset-email") {
         return { ...current, step: "reset-request", resetEmail: email }
+      }
+
+      if (intent === "signup") {
+        return { ...initialScreen, step: "new-account", email }
       }
 
       return { ...initialScreen, step: "password", email }
@@ -88,13 +99,40 @@ export function useCreatorSignInDialog() {
   }
 
   function handleOpenChange(open: boolean) {
-    if (!open) {
-      setScreen(initialScreen)
-    }
+    if (open) setFlow("auth")
+    else setFlow((current) => (current === "auth" && "closed") || current)
+  }
+
+  function completeAuthentication() {
+    setFlow("closing-auth")
+  }
+
+  function finishAuthTransition(open: boolean) {
+    if (open) return
+
+    setScreen(initialScreen)
+    setFlow((current) => (current === "closing-auth" && "profile") || current)
+  }
+
+  function closeProfile() {
+    setFlow("closed")
+  }
+
+  function completeProfile() {
+    closeProfile()
+    router.push("/bookings")
   }
 
   return {
     screen,
+    setIntent,
+    isAuthOpen: flow === "auth",
+    isOpeningProfile: flow === "closing-auth",
+    isProfileOpen: flow === "profile",
+    completeAuthentication,
+    finishAuthTransition,
+    completeProfile,
+    closeProfile,
     continueWithEmail,
     editEmail,
     openPhoneSignIn,

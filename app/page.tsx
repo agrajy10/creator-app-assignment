@@ -1,6 +1,5 @@
 import { Inter } from "next/font/google"
 
-import { CreatorProfileCompletionDialog } from "@/components/creator-profile-completion-dialog"
 import { CreatorSignInDialog } from "@/components/creator-sign-in-dialog"
 import { cn } from "@/lib/utils"
 
@@ -79,8 +78,6 @@ export default function Page() {
           Image Placeholder
         </div>
       </main>
-
-      <CreatorProfileCompletionDialog />
     </div>
   )
 }

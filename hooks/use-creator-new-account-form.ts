@@ -18,7 +18,7 @@ const passwordSchema = object({
     }),
 })
 
-export function useCreatorNewAccountForm() {
+export function useCreatorNewAccountForm(onSuccess: () => void) {
   const passwordHintId = useId()
   const [isPasswordVisible, setPasswordVisible] = useState(false)
   const { errors, getFieldProps, handleSubmit, isSubmitting, touched, values } =
@@ -26,7 +26,7 @@ export function useCreatorNewAccountForm() {
       initialValues: { password: "" },
       validationSchema: passwordSchema,
       validateOnBlur: false,
-      onSubmit: () => Promise.resolve(),
+      onSubmit: async () => onSuccess(),
     })
 
   function togglePasswordVisibility() {

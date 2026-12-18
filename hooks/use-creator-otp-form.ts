@@ -3,7 +3,7 @@ import { useEffect, useId, useState, type FormEvent } from "react"
 export const verificationCodeLength = 6
 const resendDelayInSeconds = 30
 
-export function useCreatorOtpForm(phone: string) {
+export function useCreatorOtpForm(phone: string, onSuccess: () => void) {
   const codeId = useId()
   const [code, setCode] = useState("")
   const [secondsLeft, setSecondsLeft] = useState(resendDelayInSeconds)
@@ -45,6 +45,7 @@ export function useCreatorOtpForm(phone: string) {
       console.info("Creator sign-in verification submitted", {
         phone: `+91${phone}`,
       })
+      onSuccess()
     }
   }
 

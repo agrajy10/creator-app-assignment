@@ -10,12 +10,14 @@ type CreatorPasswordFormProps = {
   email: string
   onBack: () => void
   onForgotPassword: () => void
+  onSuccess: () => void
 }
 
 export function CreatorPasswordForm({
   email,
   onBack,
   onForgotPassword,
+  onSuccess,
 }: CreatorPasswordFormProps) {
   const {
     handleSubmit,
@@ -24,8 +26,15 @@ export function CreatorPasswordForm({
     isLoginDisabled,
     isPasswordVisible,
     togglePasswordVisibility,
-  } = useCreatorPasswordForm(email)
-  const VisibilityIcon = isPasswordVisible ? EyeOff : Eye
+  } = useCreatorPasswordForm(email, onSuccess)
+  let VisibilityIcon = Eye
+  let passwordType = "password"
+  let visibilityLabel = "Show password"
+  if (isPasswordVisible) {
+    VisibilityIcon = EyeOff
+    passwordType = "text"
+    visibilityLabel = "Hide password"
+  }
 
   return (
     <div className="grid gap-6 text-left">
@@ -57,7 +66,7 @@ export function CreatorPasswordForm({
             <InputField
               {...passwordField}
               aria-label="Password"
-              type={isPasswordVisible ? "text" : "password"}
+              type={passwordType}
               autoComplete="current-password"
               autoFocus
               placeholder="Enter your password"
@@ -66,7 +75,7 @@ export function CreatorPasswordForm({
             />
             <button
               type="button"
-              aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+              aria-label={visibilityLabel}
               onClick={togglePasswordVisibility}
               className="absolute top-7 right-3 -translate-y-1/2 rounded p-1"
             >

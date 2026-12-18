@@ -15,9 +15,14 @@ const codeInputClass =
 type CreatorOtpFormProps = {
   phone: string
   onBack: () => void
+  onSuccess: () => void
 }
 
-export function CreatorOtpForm({ phone, onBack }: CreatorOtpFormProps) {
+export function CreatorOtpForm({
+  phone,
+  onBack,
+  onSuccess,
+}: CreatorOtpFormProps) {
   const {
     codeId,
     code,
@@ -26,7 +31,7 @@ export function CreatorOtpForm({ phone, onBack }: CreatorOtpFormProps) {
     secondsLeft,
     resendCode,
     verifyCode,
-  } = useCreatorOtpForm(phone)
+  } = useCreatorOtpForm(phone, onSuccess)
   const formattedPhone = `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`
 
   return (

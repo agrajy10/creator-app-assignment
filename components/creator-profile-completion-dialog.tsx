@@ -11,7 +11,13 @@ import { InputField } from "@/components/ui/input-field"
 import { ModalContainer } from "@/components/ui/modal-container"
 import { useCreatorProfileForm } from "@/hooks/use-creator-profile-form"
 
-export function CreatorProfileCompletionDialog() {
+export function CreatorProfileCompletionDialog({
+  onComplete,
+  onDismiss,
+}: {
+  onComplete: () => void
+  onDismiss: () => void
+}) {
   const {
     isProfileOpen,
     formId,
@@ -23,7 +29,7 @@ export function CreatorProfileCompletionDialog() {
     handleSubmit,
     isContinueDisabled,
     usernamePreview,
-  } = useCreatorProfileForm()
+  } = useCreatorProfileForm(onComplete, onDismiss)
   const firstNameId = `${formId}-first-name`
   const lastNameId = `${formId}-last-name`
   const usernameId = `${formId}-username`

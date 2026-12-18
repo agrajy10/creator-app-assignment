@@ -6,7 +6,7 @@ const passwordSchema = object({
   password: string().required("Please enter your password."),
 })
 
-export function useCreatorPasswordForm(email: string) {
+export function useCreatorPasswordForm(email: string, onSuccess: () => void) {
   const [isPasswordVisible, setPasswordVisible] = useState(false)
   const { errors, getFieldProps, handleSubmit, isSubmitting, values } =
     useFormik({
@@ -20,6 +20,7 @@ export function useCreatorPasswordForm(email: string) {
           password: "[redacted]",
         })
         setSubmitting(false)
+        onSuccess()
       },
     })
 

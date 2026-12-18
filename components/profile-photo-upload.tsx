@@ -10,7 +10,7 @@ type ProfilePhotoUploadProps = {
 }
 
 export function ProfilePhotoUpload({ upload }: ProfilePhotoUploadProps) {
-  const errorId = useId()
+  const feedbackId = useId()
   const {
     getRootProps,
     getInputProps,
@@ -31,7 +31,9 @@ export function ProfilePhotoUpload({ upload }: ProfilePhotoUploadProps) {
           type="button"
           ref={pickerRef}
           aria-label={(!previewUrl && "Choose profile photo") || undefined}
-          aria-describedby={(hasError && errorId) || undefined}
+          aria-describedby={
+            ((hasError || !previewUrl) && feedbackId) || undefined
+          }
           onClick={open}
           className={cn(
             "grid justify-items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
@@ -88,7 +90,7 @@ export function ProfilePhotoUpload({ upload }: ProfilePhotoUploadProps) {
 
       {hasError && (
         <p
-          id={errorId}
+          id={feedbackId}
           role="alert"
           className="flex items-start justify-center gap-2.5 text-left text-xs/4 text-[#a82124]"
         >
@@ -98,6 +100,11 @@ export function ProfilePhotoUpload({ upload }: ProfilePhotoUploadProps) {
             strokeWidth={1.6}
           />
           {error}
+        </p>
+      )}
+      {!hasError && !previewUrl && (
+        <p id={feedbackId} className="text-center text-xs/4 text-[#5f5f6b]">
+          Profile photo required
         </p>
       )}
     </div>
